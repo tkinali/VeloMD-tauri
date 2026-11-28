@@ -1,0 +1,10 @@
+node_modules/
+/dist/
+/release/
+/src-tauri/target/
+/src-tauri/gen/
+*.swp
+.idea/
+.vscode/
+.claude/
+.DS_Store

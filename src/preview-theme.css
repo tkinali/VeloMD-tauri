@@ -1,0 +1,44 @@
+/* The colors of the rendered page. github-markdown-css gives the layout (sizes, spacing, lists, tables);
+   the colors come from the chosen preview theme: themes.js sets the --pv-* and --syn-* variables. */
+:root {
+  --pv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --pv-size: 16px;
+}
+#preview.markdown-body { color: var(--pv-text); background: transparent; font-family: var(--pv-font); font-size: var(--pv-size); }
+#preview.markdown-body a { color: var(--pv-link); }
+#preview.markdown-body h1, #preview.markdown-body h2, #preview.markdown-body h3, #preview.markdown-body h4, #preview.markdown-body h5 { color: var(--pv-heading); }
+#preview.markdown-body h6 { color: var(--pv-quote); }
+#preview.markdown-body h1, #preview.markdown-body h2 { border-bottom-color: var(--pv-heading-rule); }
+#preview.markdown-body hr { background: var(--pv-rule); border-bottom-color: transparent; }
+#preview.markdown-body blockquote { color: var(--pv-quote); border-left-color: var(--pv-quote-bar); }
+#preview.markdown-body table th, #preview.markdown-body table td { border-color: var(--pv-table-border); }
+#preview.markdown-body table tr { background-color: transparent; border-top-color: var(--pv-table-border); }
+#preview.markdown-body table tr:nth-child(2n) { background-color: var(--pv-table-stripe); }
+#preview.markdown-body table th { background-color: var(--pv-table-head); }
+#preview.markdown-body code, #preview.markdown-body tt { background-color: var(--pv-code-bg); color: var(--pv-code-text); }
+#preview.markdown-body pre { background-color: var(--pv-pre-bg); color: var(--pv-pre-text); }
+#preview.markdown-body pre code { background: transparent; color: inherit; }
+#preview.markdown-body kbd { background-color: var(--pv-pre-bg); color: var(--pv-text); border-color: var(--pv-table-border); box-shadow: inset 0 -1px 0 var(--pv-table-border); }
+#preview.markdown-body mark { background-color: #ffd33d55; color: inherit; }
+#preview.markdown-body .footnotes, #preview.markdown-body .footnotes li:target { color: var(--pv-quote); }
+#preview.markdown-body .markdown-alert { border-left-color: var(--pv-quote-bar); }
+
+/* code colors: highlight.js classes -> the theme's 13 groups */
+.hljs-keyword, .hljs-selector-tag, .hljs-doctag { color: var(--syn-0); }
+.hljs-title, .hljs-title.function_, .hljs-section { color: var(--syn-1); }
+.hljs-type, .hljs-title.class_, .hljs-title.class_.inherited__ { color: var(--syn-2); }
+.hljs-string, .hljs-regexp, .hljs-template-string { color: var(--syn-3); }
+.hljs-comment, .hljs-quote { color: var(--syn-4); font-style: italic; }
+.hljs-number { color: var(--syn-5); }
+.hljs-literal, .hljs-symbol, .hljs-bullet, .hljs-built_in { color: var(--syn-6); }
+.hljs-operator { color: var(--syn-7); }
+.hljs-attr, .hljs-property, .hljs-selector-class, .hljs-selector-attr, .hljs-selector-pseudo { color: var(--syn-8); }
+.hljs-punctuation { color: var(--syn-9); }
+.hljs-meta, .hljs-attribute, .hljs-meta .hljs-keyword { color: var(--syn-10); }
+.hljs-tag, .hljs-name, .hljs-selector-id { color: var(--syn-11); }
+.hljs-char.escape_, .hljs-subst .hljs-char { color: var(--syn-12); }
+.hljs-variable, .hljs-params, .hljs-subst { color: inherit; }
+.hljs-addition { color: var(--syn-11); }
+.hljs-deletion { color: var(--syn-0); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }

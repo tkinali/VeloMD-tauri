@@ -1,0 +1,62 @@
+[package]
+name = "velomd"
+version = "0.1.0"
+description = "A Markdown editor with a live preview"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+notify = "8"
+
+# PDF export (the same code as the iced version): Markdown block model, colors, layout, pictures.
+pulldown-cmark = { version = "0.12", default-features = false }
+krilla = "0.8"
+ttf-parser = "0.25"
+resvg = "0.45"
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "ico"] }
+regex = "1"
+streaming-iterator = "0.1"
+tree-sitter = "0.27"
+tree-sitter-rust = "0.24"
+tree-sitter-python = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+tree-sitter-json = "0.24"
+tree-sitter-toml-ng = "0.7"
+tree-sitter-bash = "0.25"
+tree-sitter-c = "0.24"
+tree-sitter-html = "0.23"
+tree-sitter-css = "0.25"
+tree-sitter-yaml = "0.7"
+tree-sitter-go = "0.25"
+tree-sitter-php = "0.25"
+tree-sitter-ruby = "0.23"
+tree-sitter-java = "0.23"
+tree-sitter-lua = "0.5"
+tree-sitter-md = "0.5"
+tree-sitter-xml = "0.7"
+tree-sitter-scss = "1"
+tree-sitter-make = "1"
+tree-sitter-cmake = "0.7"
+tree-sitter-ini = "1"
+tree-sitter-diff = "0.1"
+
+# tree-sitter-scss 1.0.0 cannot be built with MSVC (its build script passes a GCC-only flag): a copy
+# with that one line fixed, see vendor/tree-sitter-scss/README.md.
+[patch.crates-io]
+tree-sitter-scss = { path = "vendor/tree-sitter-scss" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true

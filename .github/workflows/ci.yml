@@ -1,0 +1,36 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS and Windows are built here for the first time: nobody has run VeloMD on them yet.
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      # The PDF tests need fonts (Windows and macOS bring their own: Arial, Segoe UI, Menlo ...).
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libsoup-3.0-dev librsvg2-dev libgtk-3-dev \
+            libssl-dev patchelf file fonts-dejavu-core fonts-noto-core
+      - run: npm ci
+      - run: node tools/check-i18n.mjs
+      - run: cargo test --locked
+        working-directory: src-tauri
+      # Links the app and embeds the page: proves the build works on this system.
+      - run: npx tauri build --no-bundle

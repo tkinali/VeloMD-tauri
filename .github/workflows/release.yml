@@ -1,0 +1,135 @@
+# Push a tag like v0.2.0 -> builds the Linux packages (.deb, .rpm, .AppImage, tarball), the Windows
+# installers (.exe, .msi) and the macOS disk image (.dmg, universal: Apple silicon and Intel), and publishes
+# them as a GitHub release with the notes taken from CHANGELOG.md.
+#
+# "Run workflow" in the Actions tab does a dry run: it builds everything and keeps the files as
+# downloadable artifacts of the run, but publishes nothing.
+#
+# The Windows and macOS builds are NOT signed: Windows SmartScreen and macOS Gatekeeper will warn
+# (see README.md, "Releasing", for how to sign them).
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: The tag must match the version in tauri.conf.json
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(sed -n 's/^  "version": "\(.*\)",/\1/p' src-tauri/tauri.conf.json | head -1)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $version in tauri.conf.json"
+            exit 1
+          fi
+      - name: CHANGELOG.md must describe this version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: scripts/release-notes.sh "${GITHUB_REF_NAME#v}" > /dev/null
+
+  linux:
+    needs: check
+    runs-on: ubuntu-22.04 # (glibc 2.35 and WebKitGTK 2.36: the oldest we ask users to have)
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libsoup-3.0-dev librsvg2-dev libgtk-3-dev \
+            libssl-dev patchelf file desktop-file-utils xdg-utils
+      - run: npm ci
+      - run: scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-linux
+          path: release/*
+
+  windows:
+    needs: check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npx tauri build
+      - name: Collect
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item src-tauri/target/release/bundle/nsis/*.exe release/
+          Copy-Item src-tauri/target/release/bundle/msi/*.msi release/
+          Get-ChildItem release | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-windows
+          path: release/*
+
+  macos:
+    needs: check
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - run: npx tauri build --target universal-apple-darwin
+      - name: Collect
+        run: |
+          mkdir -p release
+          cp src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg release/
+          (cd release && for f in *.dmg; do shasum -a 256 "$f" > "$f.sha256"; done)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-macos
+          path: release/*
+
+  publish:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [linux, windows, macos]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: dist-*
+          merge-multiple: true
+          path: release
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scripts/release-notes.sh "${GITHUB_REF_NAME#v}" > notes.md
+          flags=""
+          case "$GITHUB_REF_NAME" in *-*) flags="--prerelease" ;; esac   # v0.2.0-rc1 is a pre-release
+          gh release create "$GITHUB_REF_NAME" release/* --repo "$GITHUB_REPOSITORY" \
+            --title "VeloMD $GITHUB_REF_NAME" --notes-file notes.md $flags
