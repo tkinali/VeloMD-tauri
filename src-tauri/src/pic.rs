@@ -24,7 +24,14 @@ pub fn classify(url: &str, base: Option<&Path>) -> Option<Source> {
         return None;
     }
     let decoded = url.split(['?', '#']).next()?.replace("%20", " ");
-    let p = PathBuf::from(decoded.strip_prefix("file://").unwrap_or(&decoded));
+    let raw = decoded.strip_prefix("file://").unwrap_or(&decoded);
+    // file:///C:/dir/a.png: the slash before the drive letter is part of the URL, not of the path
+    #[cfg(windows)]
+    let raw = match raw.as_bytes() {
+        [b'/', drive, b':', ..] if drive.is_ascii_alphabetic() => &raw[1..],
+        _ => raw,
+    };
+    let p = PathBuf::from(raw);
     if p.is_absolute() { Some(Source::File(p)) } else { base.map(|b| Source::File(b.join(p))) }
 }
 
@@ -95,7 +102,9 @@ mod tests {
         let base = Path::new("/doc");
         assert_eq!(classify("https://x.io/a.svg?b=1", Some(base)), Some(Source::Web("https://x.io/a.svg?b=1".into())));
         assert_eq!(classify("pics/a%20b.png", Some(base)), Some(Source::File("/doc/pics/a b.png".into())));
-        assert_eq!(classify("/abs/a.png", None), Some(Source::File("/abs/a.png".into())));
+        // (an absolute path looks different on Windows: `/abs/a.png` has no drive there)
+        let abs = if cfg!(windows) { "C:\\abs\\a.png" } else { "/abs/a.png" };
+        assert_eq!(classify(abs, None), Some(Source::File(abs.into())));
         assert_eq!(classify("a.png", None), None, "no folder to start from");
         assert_eq!(classify("data:image/png;base64,AAAA", Some(base)), None);
     }
@@ -108,5 +117,11 @@ mod tests {
         let (w, h, px) = rasterize_svg(SVG, 2.0).expect("rasterizes");
         assert_eq!((w, h), (80, 40));
         assert_eq!(&px[..4], &[255, 0, 0, 255], "straight red, opaque");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn a_file_url_with_a_drive_letter_is_a_windows_path() {
+        assert_eq!(classify("file:///C:/docs/a%20b.png", None), Some(Source::File("C:/docs/a b.png".into())));
     }
 }
