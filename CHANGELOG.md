@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-02
+
+- The window comes back the way it was left: its size and place, and whether it was maximized or full screen.
+- `F11` (View > Full Screen) toggles full screen; the app sets it itself so that it can be remembered (a
+  full screen made by the window manager is invisible to the app on Linux).
+
 ## 0.1.0 - 2026-11-27
 
 VeloMD as a Tauri app: the iced version's editor rebuilt as a web page (CodeMirror 6) around a real web view

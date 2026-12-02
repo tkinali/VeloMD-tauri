@@ -1,6 +1,6 @@
 VeloMD bundles the following third-party Rust crates and npm packages.
 
-470 Rust crates (the union of the Linux, Windows and macOS builds)
+471 Rust crates (the union of the Linux, Windows and macOS builds)
 66 npm packages (what the page bundles)
 
 Under licenses with conditions beyond the permissive ones (their source is available unmodified from
@@ -357,6 +357,7 @@ Where a package is offered under 'A OR B', it is used under the permissive alter
 [crate] tauri-plugin-fs 2.7.1 - Apache-2.0 OR MIT
 [crate] tauri-plugin-opener 2.7.3 - Apache-2.0 OR MIT
 [crate] tauri-plugin-single-instance 2.5.5 - Apache-2.0 OR MIT
+[crate] tauri-plugin-window-state 2.4.1 - Apache-2.0 OR MIT
 [crate] tauri-runtime 2.12.4 - Apache-2.0 OR MIT
 [crate] tauri-runtime-wry 2.12.5 - Apache-2.0 OR MIT
 [crate] tauri-utils 2.10.4 - Apache-2.0 OR MIT
@@ -884,7 +885,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ------------------------------------------------------------------------
-Used by: anyhow 1.0.105, async-trait 0.1.92, dtoa 1.0.11, dyn-clone 1.0.20, erased-serde 0.4.11, fdeflate 0.3.7, field-offset 0.3.6, image 0.25.10, image-webp 0.2.4, itoa 1.0.19, libc 0.2.191, miniz_oxide 0.8.9 and 46 more
+Used by: anyhow 1.0.105, async-trait 0.1.92, dtoa 1.0.11, dyn-clone 1.0.20, erased-serde 0.4.11, fdeflate 0.3.7, field-offset 0.3.6, image 0.25.10, image-webp 0.2.4, itoa 1.0.19, libc 0.2.191, miniz_oxide 0.8.9 and 47 more
 ------------------------------------------------------------------------
 Apache License
                         Version 2.0, January 2004
@@ -12367,7 +12368,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tao.git
 Creator: Person: Daniel Thompson-Yvetot
 
 ------------------------------------------------------------------------
-Used by: tauri 2.12.7, tauri-codegen 2.7.6, tauri-macros 2.7.6, tauri-plugin-dialog 2.8.4, tauri-plugin-fs 2.7.1, tauri-plugin-opener 2.7.3, tauri-runtime 2.12.4, tauri-runtime-wry 2.12.5, tauri-utils 2.10.4, @tauri-apps/api 2.12.5
+Used by: tauri 2.12.7, tauri-codegen 2.7.6, tauri-macros 2.7.6, tauri-plugin-dialog 2.8.4, tauri-plugin-fs 2.7.1, tauri-plugin-opener 2.7.3, tauri-plugin-window-state 2.4.1, tauri-runtime 2.12.4, tauri-runtime-wry 2.12.5, tauri-utils 2.10.4, @tauri-apps/api 2.12.5
 ------------------------------------------------------------------------
 MIT License
 
@@ -12392,7 +12393,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ------------------------------------------------------------------------
-Used by: tauri-plugin-dialog 2.8.4, tauri-plugin-fs 2.7.1, tauri-plugin-opener 2.7.3, tauri-plugin-single-instance 2.5.5, @tauri-apps/plugin-dialog 2.8.4
+Used by: tauri-plugin-dialog 2.8.4, tauri-plugin-fs 2.7.1, tauri-plugin-opener 2.7.3, tauri-plugin-single-instance 2.5.5, tauri-plugin-window-state 2.4.1, @tauri-apps/plugin-dialog 2.8.4
 ------------------------------------------------------------------------
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0

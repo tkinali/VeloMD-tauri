@@ -126,6 +126,16 @@ export function onFilesChanged(handler) {
   if (isTauri) listen('files-changed', (e) => handler(e.payload)).catch(() => {});
 }
 
+/** Full screen on / off. The app sets it itself, so that the window comes back the same way (the system's
+ *  own full-screen shortcuts are invisible to the app on Linux). */
+export async function toggleFullscreen() {
+  if (isTauri) {
+    const w = getCurrentWindow();
+    await w.setFullscreen(!(await w.isFullscreen())).catch(() => {});
+  } else if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.();
+}
+
 /** Asks the window to close (the close handler saves the session first). */
 export function quit() {
   if (isTauri) getCurrentWindow().close().catch(() => {});

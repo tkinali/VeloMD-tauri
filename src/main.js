@@ -757,7 +757,7 @@ const menus = () => [
     [t('Link'), 'Ctrl+K', fmt.link], [t('Image'), '', fmt.image], [t('Horizontal rule'), '', fmt.rule],
   ]],
   [t('View'), [
-    [t('Show / Hide Preview'), '', () => change({ showPreview: !settings.showPreview })], '-',
+    [t('Show / Hide Preview'), '', () => change({ showPreview: !settings.showPreview })], [t('Full Screen'), 'F11', () => host.toggleFullscreen()], '-',
     [t('Increase Font Size'), 'Ctrl+=', () => zoom(1)], [t('Decrease Font Size'), 'Ctrl+-', () => zoom(-1)], [t('Reset Font Size'), 'Ctrl+0', () => zoom(0)],
     [t('Next Tab'), 'Ctrl+Tab', () => nextTab(1)], [t('Previous Tab'), 'Ctrl+Shift+Tab', () => nextTab(-1)], '-',
     radio(t('Theme: System'), settings.theme === 'system', () => change({ theme: 'system' })),
@@ -859,6 +859,7 @@ $('#editor').addEventListener('wheel', (e) => {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeMenu();
+  if (e.key === 'F11') { e.preventDefault(); host.toggleFullscreen(); return; }
   if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
   if (document.querySelector('.modal-back')) return;
   const k = e.key.toLowerCase();

@@ -180,6 +180,7 @@ const TR = {
   "Save changes?": "Değişiklikler kaydedilsin mi?",
   "Close the window": "Pencereyi kapat",
   "Copied {}": "{} kopyalandı",
+  "Full Screen": "Tam Ekran",
 };
 
 let lang = 'en';

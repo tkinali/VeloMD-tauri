@@ -19,6 +19,7 @@ so selecting, copying, searching and keyboard scrolling behave like on any web p
   a file that changed asks first.
 - **PDF export** (`Ctrl+P`), the same A4 layout as the iced version: selectable text, outline, colored wrapped
   code, wrapping tables, pictures (web and SVG too), links, page numbers.
+- The window reopens as it was left (size, place, maximized, full screen; `F11` toggles full screen).
 - Turkish and English interface, light / dark / system theme, settings panel (`Ctrl+,`), one window per user
   (a second launch opens its files in the first), files can be dropped on the window.
 
